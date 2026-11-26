@@ -152,6 +152,13 @@ distraction.
     (setq native-compile-prune-cache t)) ; Emacs 29
 #+end_src
 
+** Frame
+
+#+begin_src emacs-lisp
+  ;; set to force to work well with a tiling window manager
+  (setq frame-inhibit-implied-resize 'force)
+#+end_src
+
 ** Who am I?
 
 #+begin_src emacs-lisp

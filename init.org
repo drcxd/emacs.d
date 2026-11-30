@@ -757,6 +757,19 @@ Learned about this feature from this post, it feels quite good.
     (setopt treesit-enabled-modes '(csharp-ts-mode)))
 #+end_src
 
+** markdown-ts-mode
+
+=markdown-mode= has some performance issue. Maybe I should investigate it.
+
+#+begin_src emacs-lisp
+  (use-package markdown-ts-mode
+    :mode "\\.md\\'"
+    :init
+    (add-to-list 'major-mode-remap-alist '(markdown-mode . markdown-ts-mode))
+    :config
+    (require 'markdown-ts-mode-x))
+#+end_src
+
 ** Scroll
 
 I read about these configurations in this [[https://www.jamescherti.com/emacs-scrolling-better-performance-usability/][article]].

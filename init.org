@@ -2294,10 +2294,9 @@ so you can write anything in it.
     :config
     (add-to-list 'display-buffer-alist
                  '((major-mode . ghostel-mode)
-                   (display-buffer-in-side-window)
+                   (display-buffer-in-direction)
                    (window-width . 0.5)
-                   (side . right)
-                   (slot . 1)))
+                   (direction . rightmost)))
     :bind
     (:map project-prefix-map
           ("t" . ghostel-project)))
@@ -2997,7 +2996,7 @@ magit is the well-known Emacs interface for git.
     :config
     (setq transient-display-buffer-action
           '(display-buffer-in-side-window
-            (side . left)
+            (side . right)
             (dedicated . t)
             (inhibit-same-window . t))))
 

@@ -2996,7 +2996,7 @@ magit is the well-known Emacs interface for git.
     :config
     (setq transient-display-buffer-action
           '(display-buffer-in-side-window
-            (side . right)
+            (side . bottom)
             (dedicated . t)
             (inhibit-same-window . t))))
 

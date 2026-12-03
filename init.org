@@ -1203,16 +1203,20 @@ some macro's line number has changed.
   (defvar my-ue-platforms '("Win64")
     "A list of frequently used platforms for Unreal projects.")
 
-  (defun my-build-ubt-op-string (project target profile platform &optional operation)
-    "Return a string that is ready to execute in the shell. If `operation' is
-  `nil', then UBT will execute the default operation: build."
+  (defun my-build-ubt-op-string (project target profile platform &optional args)
+    "Return a string that is ready to execute in the shell.
+
+  PROJECT is the file path of the Unreal project file.  TARGET is the
+  building target.  PROFILE should be one of values in `my-ue-profiles'.
+  PLATFORM should be one of the values in `my-ue-platforms'.  Use ARGS to
+  provide any other additional arguments."
     (format-message "%s %s %s %s %s %s"
                     my-ubt-location
                     project
                     target
                     profile
                     platform
-                    (or operation "")))
+                    (or args "")))
 
   (defun my-unreal-read-input ()
     "Read input that is frequently used in UBT operations."
@@ -1220,12 +1224,13 @@ some macro's line number has changed.
       (list (read-file-name "Project file path: ")
              (read-string "Target: ")
              (completing-read "Profile: " my-ue-profiles nil nil)
-             (completing-read "Platform: " my-ue-platforms nil nil))))
+             (completing-read "Platform: " my-ue-platforms nil nil)
+             (read-string "Additional arguments: " nil nil ""))))
 
-  (defun my-unreal-build-project (project target profile platform)
+  (defun my-unreal-build-project (project target profile platform &optional args)
     "Build an Unreal project."
     (interactive (my-unreal-read-input))
-    (async-shell-command (my-build-ubt-op-string project target profile platform)))
+    (async-shell-command (my-build-ubt-op-string project target profile platform args)))
 
   ;; clangd + lsp-mode requires a compilation database to work. UBT
   ;; provides a mode which generates the compilation database.

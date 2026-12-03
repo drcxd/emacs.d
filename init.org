@@ -2300,7 +2300,6 @@ so you can write anything in it.
     (add-to-list 'display-buffer-alist
                  '((major-mode . ghostel-mode)
                    (display-buffer-in-direction)
-                   (window-width . 0.5)
                    (direction . rightmost)))
     :bind
     (:map project-prefix-map

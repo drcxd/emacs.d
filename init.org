@@ -3016,7 +3016,7 @@ magit is the well-known Emacs interface for git.
                  '(magit-project-status "Magit" "m")))
 #+end_src
 
-*** Agents and Large Language Models
+*** COMMENT Agents and Large Language Models
 
 **** ECA :dependency:
 

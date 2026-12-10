@@ -2299,8 +2299,9 @@ so you can write anything in it.
     :config
     (add-to-list 'display-buffer-alist
                  '((major-mode . ghostel-mode)
-                   (display-buffer-in-direction)
-                   (direction . rightmost)))
+                   (display-buffer-in-side-window)
+                   (side . right)
+                   (window-width . 0.381)))
     :bind
     (:map project-prefix-map
           ("t" . ghostel-project)))
@@ -2407,9 +2408,7 @@ one single command.
     :defer t
     :ensure t
     :config
-    (setq zoom-size '(0.618 . 0.618))
-    :bind
-    ("C-c z" . zoom))
+    (setq zoom-size '(0.618 . 0.618)))
 #+end_src
 
 ***** switch-window

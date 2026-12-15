@@ -521,7 +521,9 @@ Activate repeat mode to move among windows and repeat =M-x= commands.
     :defer t
     :diminish hs-minor-mode
     :hook
-    (prog-mode . hs-minor-mode))
+    (prog-mode . hs-minor-mode)
+    :init
+    (setopt hs-display-lines-hidden t))
 #+end_src
 
 ** hl-line

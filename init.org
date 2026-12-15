@@ -1930,7 +1930,8 @@ you to browse those information.
     (vertico-mode)
     :config
     (setq read-extended-command-predicate #'command-completion-default-include-p
-          enable-recursive-minibuffers t))
+          ;; enable-recursive-minibuffers t
+          ))
 #+end_src
 
 **** orderless

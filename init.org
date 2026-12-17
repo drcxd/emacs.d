@@ -2281,18 +2281,38 @@ so you can write anything in it.
   (use-package ghostel
     :ensure t
     :defer t
-    :config
+    :init
+    ;; ;; Special fonts for ghostel buffer
+    ;; (defvar my-ghostel-registry "fontset-ghostel")
+    ;; (defface my-ghostel-face '((t nil))
+    ;;   "A face that only CJK scripts are assigned fonts.")
+    ;; (create-fontset-from-fontset-spec
+    ;;  (font-xlfd-name (font-spec :registry my-ghostel-registry)))
+    ;; (set-fontset-font my-ghostel-registry 'han (font-spec :family "Sarasa Mono CL"))
+    ;; (set-fontset-font my-ghostel-registry 'cjk-misc (font-spec :family "Sarasa Mono CL"))
+    ;; (set-face-attribute 'my-ghostel-face nil :fontset my-ghostel-registry)
+    ;; (set-face-attribute 'my-ghostel-face nil :family "Sarasa Mono CL")
+    ;; (defun my-override-ghostel-buffer-face ()
+    ;;   (face-remap-add-relative 'default 'my-ghostel-face)
+    ;;   (face-remap-add-relative 'fixed-pitch 'my-ghostel-face))
+    ;; project commands
+    (with-eval-after-load 'project
+      (add-to-list 'project-switch-commands
+                   '(ghostel-project "Ghostel" "t")))
+    ;; Display ghostel buffer as side window
     (add-to-list 'display-buffer-alist
                  '((major-mode . ghostel-mode)
                    (display-buffer-in-side-window)
                    (side . right)
                    (window-width . 0.381)))
+    :config
+    (set-face-attribute 'ghostel-default nil :family "Sarasa Mono SC")
+    ;; :hook
+    ;; (ghostel-mode . my-override-ghostel-buffer-face)
     :bind
     (:map project-prefix-map
           ("t" . ghostel-project)))
-  (with-eval-after-load 'project
-    (add-to-list 'project-switch-commands
-                 '(ghostel-project "Ghostel" "t")))
+
 #+end_src
 
 **** COMMENT Pomodoro and Timers

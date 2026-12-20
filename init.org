@@ -2295,9 +2295,9 @@ so you can write anything in it.
     ;; Display ghostel buffer as side window
     (add-to-list 'display-buffer-alist
                  '((major-mode . ghostel-mode)
-                   (display-buffer-in-side-window)
-                   (side . right)
-                   (window-width . 0.381)))
+                   (display-buffer-in-direction)
+                   (direction . rightmost)
+                   (window-width . 80)))
     :config
     (set-face-attribute 'ghostel-default nil :family "Sarasa Mono CL")
     (set-face-attribute 'ghostel-default nil :fontset my-ghostel-registry)

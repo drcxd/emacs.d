@@ -3763,9 +3763,9 @@ window then start moving cursor around.
     :init
     (avy-setup-default)
     :bind
-    (("<f6>" . avy-goto-char)
-     ("<f7>" . avy-goto-line)
-     ("<f8>" . avy-goto-word-1)))
+    (("<f6>" . avy-goto-line)
+     ("<f7>" . avy-goto-word-1)
+     ("<f8>" . avy-goto-char)))
 #+end_src
 
 **** occult

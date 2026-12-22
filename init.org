@@ -1982,7 +1982,7 @@ etc..
           xref-show-definitions-function #'consult-xref)
 
     (defvar-local my-consult-ripgrep-default-dir nil
-      "If non-nil, change the behavior of consult-ripgrep.
+      "If non-nil, change the behavior of `consult-ripgrep'.
 
   If set to the symbol `ask', `consult-ripgrep' will prompts for the
   searching directory.  If set to a directory, `consult-ripgrep' will use
@@ -1998,11 +1998,30 @@ etc..
           ('ask (apply oldfun '(dummy))) ;; This makes consult-ripgrep asks for directories
           ((pred file-directory-p) (apply oldfun (list my-consult-ripgrep-default-dir)))
           (_ (apply oldfun args)))))
+
+    (defvar-local my-consult-fd-default-dir nil
+      "If non-nil, change the behavior of `consult-fd'.
+
+  If set to the symbol `ask', `consult-fd' will prompts for the searching
+  directory.  If set to a directory, `consult-fd' will use it as the
+  searching directory.  Otherwise, `consult-fd' keeps the original
+  behavior.")
+    (put 'my-consult-fd-default-dir 'safe-local-variable (lambda (_) t))
+
+    (defun my-consult-fd-advice (oldfun &rest args)
+      (if (or current-prefix-arg
+              (null my-consult-fd-default-dir))
+          (apply oldfun args)
+        (pcase my-consult-fd-default-dir
+          ('ask (apply oldfun '(dummy)))
+          ((pred file-directory-p) (apply oldfun (list my-consult-fd-default-dir)))
+          (_ (apply oldfun args)))))
     :config
     (setq consult-fontify-max-size 262144) ;; 262144 = 2 ^ 18
     (setq consult-preview-excluded-files '(".*epub"))
 
     (advice-add 'consult-ripgrep :around #'my-consult-ripgrep-advice)
+    (advice-add 'consult-fd :around #'my-consult-fd-advice)
 
     ;; this handles problems when consult results contains
     ;; Chinese characters

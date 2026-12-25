@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: cast
+# key: cast
+# --
+$1_cast<$2>(`yas-selected-text`$0)

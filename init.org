@@ -3782,7 +3782,7 @@ window then start moving cursor around.
     :init
     (avy-setup-default)
     :bind
-    (("<f6>" . avy-goto-line)
+    (("<f6>" . avy-goto-end-of-line)
      ("<f7>" . avy-goto-word-1)
      ("<f8>" . avy-goto-char)))
 #+end_src

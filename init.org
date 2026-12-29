@@ -1641,9 +1641,6 @@ enabled. Diminish is a good package to solve this problem.
 ***** Modus Themes
 
 #+begin_src emacs-lisp
-  (use-package doric-themes
-    :ensure t)
-
   (use-package modus-themes
     :ensure t
     ;; :preface
@@ -1677,6 +1674,7 @@ enabled. Diminish is a good package to solve this problem.
 
   (use-package standard-themes :ensure t :after modus-themes)
   (use-package ef-themes :ensure t :after modus-themes)
+  (use-package doric-themes :ensure t :after modus-themes)
 
   (defun my-select-modus-theme-using-os-theme (&optional theme)
     "Select a light/dark modus theme depends on the OS theme.

@@ -1578,6 +1578,11 @@ Using elpaca requires disabling the built-in package manager.
   (elpaca elpaca-use-package
     ;; Enable Elpaca's use-package support
     (elpaca-use-package-mode))
+
+  (with-eval-after-load 'elpaca-log
+    (keymap-set elpaca-log-mode-map "p" #'previous-line)
+    (keymap-set elpaca-log-mode-map "P" #'elpaca-ui-mark-pull))
+
   ;; Block until package is installed/activated so we can use it at the top-level below.
   (elpaca-wait)
 #+end_src

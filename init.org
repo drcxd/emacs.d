@@ -3204,7 +3204,7 @@ Also, we can specify an external program to open a certain format of a book:
 
 Otherwise, the book is opened inside Emacs.
 
-***** E-books reader
+***** COMMENT E-books reader
 
 ****** COMMENT nov
 

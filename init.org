@@ -341,7 +341,17 @@ the splash screen manually.
     :init
     (setq switch-to-buffer-in-dedicated-window 'pop
           switch-to-buffer-obey-display-actions t)
-          ;; window-sides-slots '(1 0 0 1))
+    ;; window-sides-slots '(1 0 0 1))
+    (defun my-adjust-window-width (window)
+      "Resize WINDOW width to the minimal of 80 and 0.381 * frame width."
+      (let* ((fw (frame-width (window-frame window)))
+             (ww (window-width window))
+             (partial (round (* fw 0.381)))
+             (target (min partial 80))
+             (delta (- target ww)))
+        ;; (message "fw %s ww %s target %s delta %s"
+        ;;          fw ww target delta)
+        (window-resize-no-error window delta t)))
     :bind
     ("C-c b" . switch-to-buffer)
     :config
@@ -372,9 +382,10 @@ the splash screen manually.
                  (major-mode . process-menu-mode)
                  "*IBuffer*")
              (display-buffer-in-side-window)
-             (window-width . 0.381)
+             (window-width . my-adjust-window-width)
              (side . left)
-             (slot . 1)))))
+             (slot . 1)))
+          fit-window-to-buffer-horizontally t))
   ;; NOTE: There is an option `scroll-error-top-botoom', if set to
   ;; non-nil, scrolling past the beginning or end of the buffer will
   ;; first place the cursor at the beginning or end before yielding a
@@ -2319,7 +2330,7 @@ so you can write anything in it.
                  '((major-mode . ghostel-mode)
                    (display-buffer-in-direction)
                    (direction . rightmost)
-                   (window-width . 80)))
+                   (window-width . my-adjust-window-width)))
     :config
     (set-face-attribute 'ghostel-default nil :family "Sarasa Mono CL")
     (set-face-attribute 'ghostel-default nil :fontset my-ghostel-registry)

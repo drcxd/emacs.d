@@ -2980,6 +2980,14 @@ powershell mode to help editing powershell script files.
   (use-package powershell :defer t :ensure t)
 #+end_src
 
+***** glsl
+
+#+begin_src emacs-lisp
+  (use-package glsl-mode
+    :ensure t
+    :defer t)
+#+end_src
+
 **** smartparens
 
 Automatically insert/delete parenthesizes and replace matching

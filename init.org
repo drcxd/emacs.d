@@ -2319,12 +2319,10 @@ so you can write anything in it.
     (with-eval-after-load 'project
       (add-to-list 'project-switch-commands
                    '(ghostel-project "Ghostel" "t")))
-    ;; Display ghostel buffer as side window
+    ;; Display ghostel buffer in a new window
     (add-to-list 'display-buffer-alist
                  '((major-mode . ghostel-mode)
-                   (display-buffer-in-direction)
-                   (direction . rightmost)
-                   (window-width . my-adjust-window-width)))
+                   (display-buffer-pop-up-window)))
     :config
     (set-face-attribute 'ghostel-default nil :family "Sarasa Mono CL")
     (set-face-attribute 'ghostel-default nil :fontset my-ghostel-registry)
